@@ -348,7 +348,7 @@ version - The version of code system
 </details>
 
 ## Get list of codesystem versions
-This request returns all `released` versions for a given code system.
+This request returns all `released` versions for a given code system. Note that this request only returns code system definitions and does not populate concepts.
 #### Request
 ##### Url
 `GET /fhir/CodeSystem/url=:url&version=*`
@@ -530,10 +530,46 @@ version - '*' value indicates all versions
 </details>
 
 
-## Get list of codesystem versions
-### By Url
-### By Id
-
 ## Get a list of codesystems
-### By Url
-### By Id
+This request returns most recent released versions of all code systems.
+#### Request
+##### Url
+`GET /fhir/CodeSystem/`
+
+`GET /orgs/:org/CodeSystem/`
+
+##### Request Parameters
+```
+org - The id of OCL organization
+```
+##### Example Request
+`GET /fhir/CodeSystem/`
+
+`GET /orgs/PEPFAR/CodeSystem`
+
+##### Example Response
+<details>
+<summary>CodeSystem Response</summary>
+
+```json
+{}
+```
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
