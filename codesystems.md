@@ -563,7 +563,7 @@ org - The id of OCL organization
     "link": [
         {
             "relation": "self",
-            "url": "http://localhost:8080/fhir/CodeSystem?owner=org%3APEPFAR-Test8"
+            "url": "http://localhost:8080/fhir/CodeSystem"
         }
     ],
     "entry": [
