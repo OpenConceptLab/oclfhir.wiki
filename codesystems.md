@@ -1,0 +1,383 @@
+The OCL FHIR service converts OCL's Source into FHIR's CodeSystem resource and provides ability to interact with OCL resources in FHIR format. 
+The CodeSystem can be retrieved using two type of identifiers:
+1. canonical url
+2. Id
+
+## Get a single codesystem
+The version-less request for the code system returns `most recent released version`. If none of the version is released then empty response will be returned.
+
+#### Request
+##### Url
+`GET /fhir/CodeSystem/url=:url`
+
+`GET /orgs/:org/CodeSystem/:id`
+
+##### Request Parameters
+```
+url - The canonical url of the codesystem
+org - The id of OCL organization
+id - The id of OCL Source
+```
+##### Example Request
+`GET /fhir/CodeSystem/url=https://www.state.gov/pepfar`
+
+`GET /orgs/PEPFAR/CodeSystem/MER`
+
+##### Example Response
+By default, first `100` concepts are returned for a code system. If user wants to get more concepts, OCL FHIR service provides pagination support for a resource. The default page value is `page=1` and this number can be incremented to retrieve more concepts.
+
+<details>
+<summary>CodeSystem Response</summary>
+
+```json
+{
+    "resourceType": "Bundle",
+    "id": "e689d8a8-462a-426e-bb74-cb36c1be6938",
+    "meta": {
+        "lastUpdated": "2020-12-14T13:38:22.667-05:00"
+    },
+    "type": "searchset",
+    "total": 1,
+    "link": [
+        {
+            "relation": "self",
+            "url": "http://localhost:8080/fhir/CodeSystem/?_format=json&url=https://www.state.gov/pepfar"
+        }
+    ],
+    "entry": [
+        {
+            "resource": {
+                "resourceType": "CodeSystem",
+                "id": "MER",
+                "language": "en",
+                "url": "https://www.state.gov/pepfar",
+                "identifier": [
+                    {
+                        "use": "usual",
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR/CodeSystem/MER"
+                    }
+                ],
+                "version": "v2.0",
+                "name": "MER Source",
+                "title": "DATIM Monitoring, Evaluation & Results Metadata",
+                "status": "active",
+                "date": "2020-12-01T00:00:00-05:00",
+                "publisher": "PEPFAR",
+                "contact": [
+                    {
+                        "name": "Jon Doe 1",
+                        "telecom": [
+                            {
+                                "system": "email",
+                                "value": "jondoe1@gmail.com",
+                                "use": "work",
+                                "rank": 1,
+                                "period": {
+                                    "start": "2020-10-29T10:26:15-04:00",
+                                    "end": "2025-10-29T10:26:15-04:00"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "jurisdiction": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+                                "code": "USA",
+                                "display": "United States of America"
+                            }
+                        ]
+                    }
+                ],
+                "purpose": "Test code system",
+                "copyright": "This is the test source and copyright protected.",
+                "content": "example",
+                "count": 20751,
+                "property": [
+                    {
+                        "code": "conceptclass",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Classes/concepts",
+                        "description": "Standard list of concept classes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "datatype",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Datatypes/concepts",
+                        "description": "Standard list of concept datatypes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "inactive",
+                        "uri": "http://hl7.org/fhir/concept-properties",
+                        "description": "True if the concept is not considered active.",
+                        "type": "Coding"
+                    }
+                ],
+                "concept": [
+                    {
+                        "code": "A08J7tE7g4m",
+                        "display": "TB_SCREEN (N, DSD, Age): PLHIV Screened",
+                        "designation": [
+                            {
+                                "language": "en",
+                                "use": {
+                                    "code": "Short"
+                                },
+                                "value": "TB_SCREEN (N, DSD, Age)"
+                            },
+                            {
+                                "language": "en",
+                                "use": {
+                                    "code": "Fully Specified"
+                                },
+                                "value": "TB_SCREEN (N, DSD, Age): PLHIV Screened"
+                            },
+                            {
+                                "language": "en",
+                                "use": {
+                                    "code": "Code"
+                                },
+                                "value": "TB_SCREEN_N_DSD_Age"
+                            }
+                        ],
+                        "property": [
+                            {
+                                "code": "conceptclass",
+                                "valueString": "Data Element"
+                            },
+                            {
+                                "code": "datatype",
+                                "valueString": "Numeric"
+                            },
+                            {
+                                "code": "inactive",
+                                "valueBoolean": false
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}
+```
+</details>
+
+## Get a codesystem version
+#### Request
+##### Url
+`GET /fhir/CodeSystem/url=:url&version=:version`
+
+`GET /orgs/:org/CodeSystem/:id/version/:version`
+
+##### Request Parameters
+```
+url - The canonical url of the codesystem
+org - The id of OCL organization
+id - The id of OCL Source
+version - The version of code system
+```
+##### Example Request
+`GET /fhir/CodeSystem/url=https://www.state.gov/pepfar&version=v1.0`
+
+`GET /orgs/:org/CodeSystem/MER/version/v1.0`
+
+##### Example Response
+
+<details>
+<summary>CodeSystem Response</summary>
+
+```json
+{
+    "resourceType": "Bundle",
+    "id": "e689d8a8-462a-426e-bb74-cb36c1be6938",
+    "meta": {
+        "lastUpdated": "2020-12-14T13:38:22.667-05:00"
+    },
+    "type": "searchset",
+    "total": 1,
+    "link": [
+        {
+            "relation": "self",
+            "url": "http://localhost:8080/fhir/CodeSystem/?_format=json&url=https://www.state.gov/pepfar"
+        }
+    ],
+    "entry": [
+        {
+            "resource": {
+                "resourceType": "CodeSystem",
+                "id": "MER",
+                "language": "en",
+                "url": "https://www.state.gov/pepfar",
+                "identifier": [
+                    {
+                        "use": "usual",
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR/CodeSystem/MER"
+                    }
+                ],
+                "version": "v1.0",
+                "name": "MER Source",
+                "title": "DATIM Monitoring, Evaluation & Results Metadata",
+                "status": "active",
+                "date": "2020-12-01T00:00:00-05:00",
+                "publisher": "PEPFAR",
+                "contact": [
+                    {
+                        "name": "Jon Doe 1",
+                        "telecom": [
+                            {
+                                "system": "email",
+                                "value": "jondoe1@gmail.com",
+                                "use": "work",
+                                "rank": 1,
+                                "period": {
+                                    "start": "2020-10-29T10:26:15-04:00",
+                                    "end": "2025-10-29T10:26:15-04:00"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "jurisdiction": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+                                "code": "USA",
+                                "display": "United States of America"
+                            }
+                        ]
+                    }
+                ],
+                "purpose": "Test code system",
+                "copyright": "This is the test source and copyright protected.",
+                "content": "example",
+                "count": 20751,
+                "property": [
+                    {
+                        "code": "conceptclass",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Classes/concepts",
+                        "description": "Standard list of concept classes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "datatype",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Datatypes/concepts",
+                        "description": "Standard list of concept datatypes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "inactive",
+                        "uri": "http://hl7.org/fhir/concept-properties",
+                        "description": "True if the concept is not considered active.",
+                        "type": "Coding"
+                    }
+                ],
+                "concept": [
+                    {
+                        "code": "A08J7tE7g4m",
+                        "display": "TB_SCREEN (N, DSD, Age): PLHIV Screened",
+                        "designation": [
+                            {
+                                "language": "en",
+                                "use": {
+                                    "code": "Short"
+                                },
+                                "value": "TB_SCREEN (N, DSD, Age)"
+                            },
+                            {
+                                "language": "en",
+                                "use": {
+                                    "code": "Fully Specified"
+                                },
+                                "value": "TB_SCREEN (N, DSD, Age): PLHIV Screened"
+                            },
+                            {
+                                "language": "en",
+                                "use": {
+                                    "code": "Code"
+                                },
+                                "value": "TB_SCREEN_N_DSD_Age"
+                            }
+                        ],
+                        "property": [
+                            {
+                                "code": "conceptclass",
+                                "valueString": "Data Element"
+                            },
+                            {
+                                "code": "datatype",
+                                "valueString": "Numeric"
+                            },
+                            {
+                                "code": "inactive",
+                                "valueBoolean": false
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}
+```
+</details>
+
+## Get list of codesystem versions
+This request returns all `released` versions for a given code system.
+#### Request
+##### Url
+`GET /fhir/CodeSystem/url=:url&version=*`
+
+`GET /orgs/:org/CodeSystem/:id/version`
+
+`GET /orgs/:org/CodeSystem/:id/version/*`
+
+##### Request Parameters
+```
+url - The canonical url of the codesystem
+org - The id of OCL organization
+id - The id of OCL Source
+version - '*' value indicates all versions
+```
+##### Example Request
+`GET /fhir/CodeSystem/url=https://www.state.gov/pepfar&version=*`
+
+`GET /orgs/PEPFAR/CodeSystem/MER/version`
+
+`GET /orgs/PEPFAR/CodeSystem/MER/version/*`
+
+##### Example Response
+
+
+## Get list of codesystem versions
+### By Url
+### By Id
+
+## Get a list of codesystems
+### By Url
+### By Id
