@@ -6,28 +6,27 @@ The CodeSystem can be retrieved using two type of identifiers:
 ## Get a single codesystem
 The version-less request for the code system returns `most recent released version`. If none of the version is released then empty response will be returned.
 
-#### Request
-##### Url
+#### Request url
 `GET /fhir/CodeSystem/url=:url`
 
 `GET /orgs/:org/CodeSystem/:id`
 
-##### Request Parameters
+#### Request Parameters
 ```
 url - The canonical url of the codesystem
 org - The id of OCL organization
 id - The id of OCL Source
 ```
-##### Example Request
+#### Example Request
 `GET /fhir/CodeSystem/url=https://www.state.gov/pepfar`
 
 `GET /orgs/PEPFAR/CodeSystem/MER`
 
-##### Example Response
+#### Example Response
 By default, first `100` concepts are returned for a code system. If user wants to get more concepts, OCL FHIR service provides pagination support for a resource. The default page value is `page=1` and this number can be incremented to retrieve more concepts.
 
 <details>
-<summary>CodeSystem Response</summary>
+<summary><b>CodeSystem Response</summary>
 
 ```json
 {
@@ -177,28 +176,27 @@ By default, first `100` concepts are returned for a code system. If user wants t
 </details>
 
 ## Get a codesystem version
-#### Request
-##### Url
+#### Request url
 `GET /fhir/CodeSystem/url=:url&version=:version`
 
 `GET /orgs/:org/CodeSystem/:id/version/:version`
 
-##### Request Parameters
+#### Request Parameters
 ```
 url - The canonical url of the codesystem
 org - The id of OCL organization
 id - The id of OCL Source
 version - The version of code system
 ```
-##### Example Request
+#### Example Request
 `GET /fhir/CodeSystem/url=https://www.state.gov/pepfar&version=v1.0`
 
 `GET /orgs/:org/CodeSystem/MER/version/v1.0`
 
-##### Example Response
+#### Example Response
 
 <details>
-<summary>CodeSystem Response</summary>
+<summary><b>CodeSystem Response</summary>
 
 ```json
 {
@@ -349,31 +347,30 @@ version - The version of code system
 
 ## Get list of codesystem versions
 This request returns all `released` versions for a given code system. Note that this request only returns code system definitions and does not populate concepts.
-#### Request
-##### Url
+#### Request url
 `GET /fhir/CodeSystem/url=:url&version=*`
 
 `GET /orgs/:org/CodeSystem/:id/version`
 
 `GET /orgs/:org/CodeSystem/:id/version/*`
 
-##### Request Parameters
+#### Request Parameters
 ```
 url - The canonical url of the codesystem
 org - The id of OCL organization
 id - The id of OCL Source
 version - '*' value indicates all versions
 ```
-##### Example Request
+#### Example Request
 `GET /fhir/CodeSystem/url=https://www.state.gov/pepfar&version=*`
 
 `GET /orgs/PEPFAR/CodeSystem/MER/version`
 
 `GET /orgs/PEPFAR/CodeSystem/MER/version/*`
 
-##### Example Response
+#### Example Response
 <details>
-<summary>CodeSystem Response</summary>
+<summary><b>CodeSystem Response</summary>
 
 ```json
 {
@@ -532,24 +529,23 @@ version - '*' value indicates all versions
 
 ## Get a list of codesystems
 This request returns most recent released versions of all code systems.
-#### Request
-##### Url
+#### Request url
 `GET /fhir/CodeSystem/`
 
 `GET /orgs/:org/CodeSystem/`
 
-##### Request Parameters
+#### Request Parameters
 ```
 org - The id of OCL organization
 ```
-##### Example Request
+#### Example Request
 `GET /fhir/CodeSystem/`
 
 `GET /orgs/PEPFAR/CodeSystem`
 
-##### Example Response
+#### Example Response
 <details>
-<summary>CodeSystem Response</summary>
+<summary><b>CodeSystem Response</summary>
 
 ```json
 {
