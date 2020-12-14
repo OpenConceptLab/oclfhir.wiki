@@ -736,6 +736,10 @@ org - The id of OCL organization
 ```
 </details>
 
+## FHIR Operations
+As per mSVCM profile, following FHIR operations are supported for a code system:
+1. $lookup
+2. $validate-code
 
 
 
