@@ -3,7 +3,7 @@ The CodeSystem can be retrieved using two type of identifiers:
 1. canonical url
 2. Id
 
-## Get a single codesystem
+## Get a single CodeSystem
 The version-less request for the code system returns `most recent released version`. If none of the version is released then empty response will be returned.
 
 #### Request url
@@ -22,11 +22,8 @@ id - The id of OCL Source
 
 `GET /orgs/PEPFAR/CodeSystem/MER`
 
-#### Example Response
-By default, first `100` concepts are returned for a code system. If user wants to get more concepts, OCL FHIR service provides pagination support for a resource. The default page value is `page=1` and this number can be incremented to retrieve more concepts.
-
 <details>
-<summary><b>CodeSystem Response</summary>
+<summary><b>Example response</summary>
 
 ```json
 {
@@ -175,7 +172,9 @@ By default, first `100` concepts are returned for a code system. If user wants t
 ```
 </details>
 
-## Get a codesystem version
+By default, first `100` concepts are returned for a code system. If user wants to get more concepts, OCL FHIR service provides pagination support for a resource. The default page value is `page=1` and this number can be incremented to retrieve more concepts.
+
+## Get a CodeSystem version
 #### Request url
 `GET /fhir/CodeSystem/url=:url&version=:version`
 
@@ -193,10 +192,8 @@ version - The version of code system
 
 `GET /orgs/:org/CodeSystem/MER/version/v1.0`
 
-#### Example Response
-
 <details>
-<summary><b>CodeSystem Response</summary>
+<summary><b>Example response</summary>
 
 ```json
 {
@@ -345,7 +342,7 @@ version - The version of code system
 ```
 </details>
 
-## Get list of codesystem versions
+## Get list of CodeSystem versions
 This request returns all `released` versions for a given code system. Note that this request only returns code system definitions and does not populate concepts.
 #### Request url
 `GET /fhir/CodeSystem/url=:url&version=*`
@@ -368,9 +365,8 @@ version - '*' value indicates all versions
 
 `GET /orgs/PEPFAR/CodeSystem/MER/version/*`
 
-#### Example Response
 <details>
-<summary><b>CodeSystem Response</summary>
+<summary><b>Example response</summary>
 
 ```json
 {
@@ -543,9 +539,8 @@ org - The id of OCL organization
 
 `GET /orgs/PEPFAR/CodeSystem`
 
-#### Example Response
 <details>
-<summary><b>CodeSystem Response</summary>
+<summary><b>Example response</summary>
 
 ```json
 {
