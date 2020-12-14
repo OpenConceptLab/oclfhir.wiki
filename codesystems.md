@@ -65,7 +65,7 @@ By default, first `100` concepts are returned for a code system. If user wants t
                             "text": "Accession ID"
                         },
                         "system": "http://fhir.openconceptlab.org",
-                        "value": "/orgs/PEPFAR/CodeSystem/MER"
+                        "value": "/orgs/PEPFAR-Test8/CodeSystem/MER/v2.0/"
                     }
                 ],
                 "version": "v2.0",
@@ -236,7 +236,7 @@ version - The version of code system
                             "text": "Accession ID"
                         },
                         "system": "http://fhir.openconceptlab.org",
-                        "value": "/orgs/PEPFAR/CodeSystem/MER"
+                        "value": "/orgs/PEPFAR-Test8/CodeSystem/MER/v1.0/"
                     }
                 ],
                 "version": "v1.0",
@@ -372,6 +372,162 @@ version - '*' value indicates all versions
 `GET /orgs/PEPFAR/CodeSystem/MER/version/*`
 
 ##### Example Response
+<details>
+<summary>CodeSystem Response</summary>
+
+```json
+{
+    "resourceType": "Bundle",
+    "id": "52939e86-ad18-4287-bf14-573a446adff9",
+    "meta": {
+        "lastUpdated": "2020-12-14T14:27:00.868-05:00"
+    },
+    "type": "searchset",
+    "total": 2,
+    "link": [
+        {
+            "relation": "self",
+            "url": "http://localhost:8080/fhir/CodeSystem/?_format=json&url=https%3A%2F%2Fwww.state.gov%2Fpepfar&version=*"
+        }
+    ],
+    "entry": [
+        {
+            "resource": {
+                "resourceType": "CodeSystem",
+                "id": "MER",
+                "language": "en",
+                "url": "https://www.state.gov/pepfar",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/CodeSystem/MER/v2.0/"
+                    }
+                ],
+                "version": "v2.0",
+                "name": "MER Source",
+                "title": "DATIM Monitoring, Evaluation & Results Metadata",
+                "status": "active",
+                "date": "2020-12-01T00:00:00-05:00",
+                "publisher": "PEPFAR",
+                "contact": [
+                    {
+                        "name": "Jon Doe 1",
+                        "telecom": [
+                            {
+                                "system": "email",
+                                "value": "jondoe1@gmail.com",
+                                "use": "work",
+                                "rank": 1,
+                                "period": {
+                                    "start": "2020-10-29T10:26:15-04:00",
+                                    "end": "2025-10-29T10:26:15-04:00"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "jurisdiction": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+                                "code": "USA",
+                                "display": "United States of America"
+                            }
+                        ]
+                    }
+                ],
+                "purpose": "Test code system",
+                "copyright": "This is the test source and copyright protected.",
+                "content": "example",
+                "count": 20751,
+                "property": [
+                    {
+                        "code": "conceptclass",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Classes/concepts",
+                        "description": "Standard list of concept classes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "datatype",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Datatypes/concepts",
+                        "description": "Standard list of concept datatypes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "inactive",
+                        "uri": "http://hl7.org/fhir/concept-properties",
+                        "description": "True if the concept is not considered active.",
+                        "type": "Coding"
+                    }
+                ]
+            }
+        },
+        {
+            "resource": {
+                "resourceType": "CodeSystem",
+                "id": "MER",
+                "language": "en",
+                "url": "https://www.state.gov/pepfar",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/CodeSystem/MER/v1.0/"
+                    }
+                ],
+                "version": "v1.0",
+                "name": "MER Source",
+                "title": "DATIM Monitoring, Evaluation & Results Metadata",
+                "status": "active",
+                "content": "example",
+                "count": 20751,
+                "property": [
+                    {
+                        "code": "conceptclass",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Classes/concepts",
+                        "description": "Standard list of concept classes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "datatype",
+                        "uri": "https://api.openconceptlab.org/orgs/OCL/sources/Datatypes/concepts",
+                        "description": "Standard list of concept datatypes.",
+                        "type": "string"
+                    },
+                    {
+                        "code": "inactive",
+                        "uri": "http://hl7.org/fhir/concept-properties",
+                        "description": "True if the concept is not considered active.",
+                        "type": "Coding"
+                    }
+                ]
+            }
+        }
+    ]
+}
+```
+
+</details>
 
 
 ## Get list of codesystem versions
