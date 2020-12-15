@@ -1006,6 +1006,52 @@ org - The id of OCL organization
 ```
 </details>
 
+### expand
+
+### Request url
+`GET /fhir/ValueSet/$expand/?url=:url`
+
+`GET /orgs/:org/ValueSet/$expand/?url=:url`
+
+`POST /fhir/ValueSet/$expand`
+
+`POST /orgs/:org/ValueSet/$expand`
+
+#### Request Parameters (GET)
+<pre><code>
+url - (M) The canonical url of the valueset
+valueSetVersion - (O) The version of the valueset
+offset - (O) Starting point if subset is desired
+count - (O) Desired number of codes to be returned
+includeDesignations - (O) Controls whether concept designations are to be included or excluded in value set expansions
+includeDefinition - (O) Controls whether the value set definition is included or excluded in value set expansions
+activeOnly - (O) Controls whether inactive(retired) concepts are included or excluded in value set expansions
+displayLanguage - (O) The language to be used for ValueSet.expansion.contains.display
+exclude-system - (O) Code system, or a particular version of a code system to be excluded from the value set expansion, example - 
+                  http://loinc.org|2.56
+system-version - (O) Specifies a version to use for a system, if the value set does not specify which one to use, example - 
+                  http://loinc.org|2.56
+filter - (O) The <b>case-sensitive</b> code filter to be used to control codes included in valueSet expansion. If multiple filters are needed 
+          then each code filter should be separated by double underscore <b>"__"</b>, for example - <b>EMR__HRP__KP</b> (EMR or HRP or KP). If the filter itself 
+          includes "_", then the filter should be surrounded in double quotes. For example, if user wants to filter on "HRH_" then the 
+          multi filter string should be <b>EMR__"HRH_"__KP</b> (EMR or HRH_ or KP).
+org - The id of OCL organization
+</code></pre>
+
+#### Request body (POST)
+```
+
+```
+
+
+
+
+
+
+
+
+
+
 
 
 
