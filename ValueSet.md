@@ -4,7 +4,14 @@ The ValueSet can be retrieved using two type of identifiers:
 2. Id
 
 ## Table of contents
-[[ https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet/_edit#get-a-single-valueset ]]
+**Get ValueSet**
+* [[ get a single valueset | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-a-single-valueset ]]
+* [[ get a valueset version | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-a-valueset-version ]]
+* [[ get list of valueset versions | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-list-of-valueset-versions ]]
+* [[ get list of valuesets | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-a-list-of-valuesets ]]
+
+**ValueSet Operations**
+* [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#$validate-code ]]
 
 ## Get a single ValueSet
 The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
@@ -881,7 +888,7 @@ As per mSVCM profile, following FHIR operations are supported for a valueset:
 1. $validate-code
 2. $expand
 
-### validate-code
+### $validate-code
 
 ### Request url
 `GET /fhir/ValueSet/$validate-code/?url=:url&system=:system&code=:code`
