@@ -12,6 +12,7 @@ The ValueSet can be retrieved using two type of identifiers:
 
 **ValueSet Operations**
 * [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#validate-code ]]
+* [[ $expand | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#expand ]]
 
 ## Get a single ValueSet
 The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
@@ -1006,7 +1007,7 @@ org - The id of OCL organization
 ```
 </details>
 
-### expand
+### $expand
 
 ### Request url
 `GET /fhir/ValueSet/$expand/?url=:url`
