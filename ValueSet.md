@@ -3,6 +3,9 @@ The ValueSet can be retrieved using two type of identifiers:
 1. canonical url
 2. Id
 
+## Table of contents
+[[ https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet/_edit#get-a-single-valueset ]]
+
 ## Get a single ValueSet
 The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
 
