@@ -873,7 +873,7 @@ org - The id of OCL organization
 ```
 </details>
 
-### validate-code
+### $validate-code
 
 ### Request url
 `GET /fhir/CodeSystem/$validate-code/?url=:url&code=:code`
