@@ -933,6 +933,11 @@ org - The id of OCL organization
 
 ```
 
+NOTE: 
+1. displayLanguage is ignored when display is not provided or empty
+2. If coding is provided then system,code,version,display values should be provided in coding itself.
+   In this case values of system,code,version,display provided outside of coding will be ignored.
+
 #### Example Request
 `GET /fhir/CodeSystem/$validate-code/?url=https://www.state.gov/pepfar&code=vpvjaSZxlaA`
 
