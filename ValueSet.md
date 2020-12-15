@@ -1021,11 +1021,11 @@ org - The id of OCL organization
 <pre><code>
 url - (M) The canonical url of the valueset
 valueSetVersion - (O) The version of the valueset
-offset - (O) Starting point if subset is desired
-count - (O) Desired number of codes to be returned
-includeDesignations - (O) Controls whether concept designations are to be included or excluded in value set expansions
-includeDefinition - (O) Controls whether the value set definition is included or excluded in value set expansions
-activeOnly - (O) Controls whether inactive(retired) concepts are included or excluded in value set expansions
+offset - (O) Starting point if subset is desired (default 0)
+count - (O) Desired number of codes to be returned (default 100)
+includeDesignations - (O) Controls whether concept designations are to be included or excluded in value set expansions (default true)
+includeDefinition - (O) Controls whether the value set definition is included or excluded in value set expansions (default false)
+activeOnly - (O) Controls whether inactive(retired) concepts are included or excluded in value set expansions (default true)
 displayLanguage - (O) The language to be used for ValueSet.expansion.contains.display
 exclude-system - (O) Code system, or a particular version of a code system to be excluded from the value set expansion, example - 
                   http://loinc.org|2.56
@@ -1087,9 +1087,100 @@ org - The id of OCL organization
 }
 ```
 
+#### Example Request
+`GET /fhir/ValueSet/$expand/?url=https://www.state.gov/pepfar/mer_reference_indicators_fy19`
 
+`GET /orgs/PEPFAR-Test8/ValueSet/$expand/?url=https://www.state.gov/pepfar/mer_reference_indicators_fy19`
 
+<details>
+<summary><b>Example response</summary>
 
+```json
+{
+    "resourceType": "ValueSet",
+    "status": "active",
+    "compose": {
+        "include": [
+            {
+                "valueSet": [
+                    "https://www.state.gov/pepfar/mer_reference_indicators_fy19|v12.0"
+                ]
+            }
+        ]
+    },
+    "expansion": {
+        "identifier": "834041db-d0a9-47ef-9cd2-bf92dcc18992",
+        "timestamp": "2020-12-15T17:15:08-05:00",
+        "total": 44,
+        "offset": 0,
+        "parameter": [
+            {
+                "name": "url",
+                "valueUri": "https://www.state.gov/pepfar/mer_reference_indicators_fy19"
+            },
+            {
+                "name": "valueSetVersion",
+                "valueString": "v12.0"
+            },
+            {
+                "name": "offset",
+                "valueInteger": 0
+            },
+            {
+                "name": "count",
+                "valueInteger": 100
+            },
+            {
+                "name": "includeDesignations",
+                "valueBoolean": true
+            },
+            {
+                "name": "includeDefinition",
+                "valueBoolean": false
+            },
+            {
+                "name": "activeOnly",
+                "valueBoolean": true
+            }
+        ],
+        "contains": [
+            {
+                "system": "https://www.state.gov/pepfar",
+                "inactive": false,
+                "version": "HEAD",
+                "code": "AGYW_PREV",
+                "display": "AGYW_PREV",
+                "designation": [
+                    {
+                        "language": "en",
+                        "use": {
+                            "code": "Fully Specified"
+                        },
+                        "value": "AGYW_PREV"
+                    }
+                ]
+            },
+            {
+                "system": "https://www.state.gov/pepfar",
+                "inactive": false,
+                "version": "HEAD",
+                "code": "CXCA_SCRN",
+                "display": "CXCA_SCRN",
+                "designation": [
+                    {
+                        "language": "en",
+                        "use": {
+                            "code": "Fully Specified"
+                        },
+                        "value": "CXCA_SCRN"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+</details>
 
 
 
