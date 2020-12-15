@@ -939,11 +939,39 @@ org - The id of OCL organization
 }
 
 
-
+{
+    "resourceType":"Parameters",
+    "parameter": [
+        {
+            "name":"coding",
+            "valueCoding": {
+                "system" : "<system_url>",
+                "code" : "<code>",
+                "version": "<system_version>",
+                "display":"<display>"
+            }
+        },
+        {
+            "name":"url",
+            "valueUri":"<valueset_url>"
+        },
+        {
+            "name":"valueSetVersion",
+            "valueString":"<valueset_version>"
+        },
+        {
+            "name":"displayLanguage",
+            "valueCode":"<display_language>"
+        }
+    ]
+}
 
 ```
 
-
+**NOTE:**
+1. displayLanguage is ignored when display is not provided or empty
+2. If coding is provided then system,code,systemVersion,display values should be provided in coding itself.
+   In this case values of system,code,systemVersion,display provided outside of coding will be ignored.
 
 
 
