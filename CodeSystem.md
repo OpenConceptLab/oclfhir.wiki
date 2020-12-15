@@ -732,7 +732,23 @@ As per mSVCM profile, following FHIR operations are supported for a code system:
 1. $lookup
 2. $validate-code
 
+### $lookup
+#### Request url
+`GET /fhir/CodeSystem/$lookup/?system=:system&code=:code`
 
+`GET /orgs/:org/CodeSystem/$lookup/?system=:system&code=:code`
+
+#### Request parameters
+```
+system - The canonical url of the codesystem
+code - The concept code
+org - The id of OCL organization
+```
+
+#### Example request
+
+
+### validate-code
 
 
 
