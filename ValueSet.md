@@ -902,8 +902,8 @@ As per mSVCM profile, following FHIR operations are supported for a valueset:
 #### Request Parameters (GET)
 ```
 url - (M) The canonical url of the valueset
-code - (M) The concept code
-system - (M) The canonical url of the codesystem
+code - (M) The concept code, the code that is to be validated
+system - (M) The system canonical url for the code that is to be validated
 valueSetVersion - (O) The version of the valueset
 systemVersion - (O) The version of the codesystem
 display - (O) The display associated with the code
