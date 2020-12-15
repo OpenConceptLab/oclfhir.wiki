@@ -1,4 +1,4 @@
-The OCL FHIR service converts OCL's Source into FHIR's ValueSet resource and provides ability to interact with OCL resources in FHIR format. 
+The OCL FHIR service converts OCL's Collection into FHIR's ValueSet resource and provides ability to interact with OCL resources in FHIR format. 
 The ValueSet can be retrieved using two type of identifiers:
 1. canonical url
 2. Id
@@ -15,7 +15,7 @@ The version-less request for the valueset returns `most recent released version`
 ```
 url - The canonical url of the valueset
 org - The id of OCL organization
-id - The id of OCL Source
+id - The id of OCL Collection
 ```
 #### Example Request
 `GET /fhir/ValueSet/?url=https://www.state.gov/pepfar/mer_reference_indicators_fy19`
@@ -291,6 +291,7 @@ id - The id of OCL Source
     ]
 }
 ```
+</details>
 
 By default, first `100` concepts are returned for a value set. If user wants to get more concepts, OCL FHIR service provides pagination support for a resource. The default page value is `page=1` and this number can be incremented to retrieve more concepts.
 
@@ -548,4 +549,338 @@ version - The version of valueset
     ]
 }
 ```
+</details>
+
+
+## Get list of ValueSet versions
+This request returns all `released` versions for a given valueset. Note that this request only returns valueset definitions and does not populate concepts.
+#### Request url
+`GET /fhir/ValueSet/?url=:url&version=*`
+
+`GET /orgs/:org/ValueSet/:id/version`
+
+`GET /orgs/:org/ValueSet/:id/version/*`
+
+#### Request Parameters
+```
+url - The canonical url of the valueset
+org - The id of OCL organization
+id - The id of OCL Collection
+version - '*' value indicates all versions
+```
+#### Example Request
+`GET /fhir/ValueSet/?url=https://www.state.gov/pepfar&version=*`
+
+`GET /orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19/version`
+
+`GET /orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19/version/*`
+
+<details>
+<summary><b>Example response</summary>
+
+```json
+{
+    "resourceType": "Bundle",
+    "id": "f38f18ce-d24c-49fe-8184-7e27e9a2fec8",
+    "meta": {
+        "lastUpdated": "2020-12-15T15:24:08.502-05:00"
+    },
+    "type": "searchset",
+    "total": 2,
+    "link": [
+        {
+            "relation": "self",
+            "url": "http://localhost:8080/fhir/ValueSet/?_format=json&url=https%3A%2F%2Fwww.state.gov%2Fpepfar%2Fmer_reference_indicators_fy19&version=*"
+        }
+    ],
+    "entry": [
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY19",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy19",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19/v11.0/"
+                    }
+                ],
+                "version": "v11.0",
+                "name": "MER_REFERENCE_INDICATORS_FY19",
+                "title": "MER_REFERENCE_INDICATORS_FY19",
+                "status": "active",
+                "immutable": false
+            }
+        },
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY19",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy19",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19/v12.0/"
+                    }
+                ],
+                "version": "v12.0",
+                "name": "MER_REFERENCE_INDICATORS_FY19",
+                "title": "MER_REFERENCE_INDICATORS_FY19",
+                "status": "active",
+                "date": "2020-12-02T00:00:00-05:00",
+                "publisher": "PEPFAR",
+                "contact": [
+                    {
+                        "name": "Jon Doe 1",
+                        "telecom": [
+                            {
+                                "system": "email",
+                                "value": "jondoe1@gmail.com",
+                                "use": "work",
+                                "rank": 1,
+                                "period": {
+                                    "start": "2020-10-29T10:26:15-04:00",
+                                    "end": "2025-10-29T10:26:15-04:00"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "jurisdiction": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+                                "code": "USA",
+                                "display": "United States of America"
+                            }
+                        ]
+                    }
+                ],
+                "immutable": true,
+                "purpose": "Test value set",
+                "copyright": "This is the test collection and copyright protected."
+            }
+        }
+    ]
+}
+```
+
+</details>
+
+## Get a list of valuesets
+This request returns most recent released versions of all valuesets.
+#### Request url
+`GET /fhir/ValueSet/`
+
+`GET /orgs/:org/ValueSet/`
+
+#### Request Parameters
+```
+org - The id of OCL organization
+```
+#### Example Request
+`GET /fhir/ValueSet/`
+
+`GET /orgs/PEPFAR-Test8/ValueSet`
+
+<details>
+<summary><b>Example response</summary>
+
+```json
+{
+    "resourceType": "Bundle",
+    "id": "a856c93f-f0f3-4384-ac18-45fc30ee8fd5",
+    "meta": {
+        "lastUpdated": "2020-12-15T15:29:25.095-05:00"
+    },
+    "type": "searchset",
+    "total": 4,
+    "link": [
+        {
+            "relation": "self",
+            "url": "http://localhost:8080/fhir/ValueSet/?_format=json"
+        }
+    ],
+    "entry": [
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY17",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy17",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY17/v12.0/"
+                    }
+                ],
+                "version": "v12.0",
+                "name": "MER_REFERENCE_INDICATORS_FY17",
+                "title": "MER_REFERENCE_INDICATORS_FY17",
+                "status": "active",
+                "immutable": false
+            }
+        },
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY18",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy18",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY18/v12.0/"
+                    }
+                ],
+                "version": "v12.0",
+                "name": "MER_REFERENCE_INDICATORS_FY18",
+                "title": "MER_REFERENCE_INDICATORS_FY18",
+                "status": "active",
+                "immutable": false
+            }
+        },
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY19",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy19",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19/v12.0/"
+                    }
+                ],
+                "version": "v12.0",
+                "name": "MER_REFERENCE_INDICATORS_FY19",
+                "title": "MER_REFERENCE_INDICATORS_FY19",
+                "status": "active",
+                "date": "2020-12-02T00:00:00-05:00",
+                "publisher": "PEPFAR",
+                "contact": [
+                    {
+                        "name": "Jon Doe 1",
+                        "telecom": [
+                            {
+                                "system": "email",
+                                "value": "jondoe1@gmail.com",
+                                "use": "work",
+                                "rank": 1,
+                                "period": {
+                                    "start": "2020-10-29T10:26:15-04:00",
+                                    "end": "2025-10-29T10:26:15-04:00"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "jurisdiction": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+                                "code": "USA",
+                                "display": "United States of America"
+                            }
+                        ]
+                    }
+                ],
+                "immutable": true,
+                "purpose": "Test value set",
+                "copyright": "This is the test collection and copyright protected."
+            }
+        },
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY20",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy20",
+                "identifier": [
+                    {
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY20/v12.0/"
+                    }
+                ],
+                "version": "v12.0",
+                "name": "MER_REFERENCE_INDICATORS_FY20",
+                "title": "MER_REFERENCE_INDICATORS_FY20",
+                "status": "active",
+                "immutable": false
+            }
+        }
+    ]
+}
+```
+
+</details>
+
+## FHIR Operations
+As per mSVCM profile, following FHIR operations are supported for a valueset:
+1. $validate-code
+2. $expand
+
+
+
+
+
+
 
