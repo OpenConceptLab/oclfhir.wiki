@@ -1,0 +1,298 @@
+The OCL FHIR service converts OCL's Source into FHIR's ValueSet resource and provides ability to interact with OCL resources in FHIR format. 
+The ValueSet can be retrieved using two type of identifiers:
+1. canonical url
+2. Id
+
+## Get a single ValueSet
+The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
+
+#### Request url
+`GET /fhir/ValueSet/?url=:url`
+
+`GET /orgs/:org/ValueSet/:id`
+
+#### Request Parameters
+```
+url - The canonical url of the valueset
+org - The id of OCL organization
+id - The id of OCL Source
+```
+#### Example Request
+`GET /fhir/ValueSet/?url=https://www.state.gov/pepfar/mer_reference_indicators_fy19`
+
+`GET /orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19`
+
+<details>
+<summary><b>Example response</summary>
+
+```json
+{
+    "resourceType": "Bundle",
+    "id": "62cde6c4-41e6-4d8a-9603-b320cde57940",
+    "meta": {
+        "lastUpdated": "2020-12-15T13:48:25.048-05:00"
+    },
+    "type": "searchset",
+    "total": 1,
+    "link": [
+        {
+            "relation": "self",
+            "url": "http://localhost:8080/fhir/ValueSet/?_format=json&page=1&url=https%3A%2F%2Fwww.state.gov%2Fpepfar%2Fmer_reference_indicators_fy19"
+        }
+    ],
+    "entry": [
+        {
+            "resource": {
+                "resourceType": "ValueSet",
+                "id": "MER_REFERENCE_INDICATORS_FY19",
+                "url": "https://www.state.gov/pepfar/mer_reference_indicators_fy19",
+                "identifier": [
+                    {
+                        "use": "usual",
+                        "type": {
+                            "coding": [
+                                {
+                                    "system": "http://hl7.org/fhir/v2/0203",
+                                    "code": "ACSN",
+                                    "display": "Accession ID"
+                                }
+                            ],
+                            "text": "Accession ID"
+                        },
+                        "system": "http://fhir.openconceptlab.org",
+                        "value": "/orgs/PEPFAR-Test8/ValueSet/MER_REFERENCE_INDICATORS_FY19/v12.0/"
+                    }
+                ],
+                "version": "v12.0",
+                "name": "MER_REFERENCE_INDICATORS_FY19",
+                "title": "MER_REFERENCE_INDICATORS_FY19",
+                "status": "active",
+                "date": "2020-12-02T00:00:00-05:00",
+                "publisher": "PEPFAR",
+                "contact": [
+                    {
+                        "name": "Jon Doe 1",
+                        "telecom": [
+                            {
+                                "system": "email",
+                                "value": "jondoe1@gmail.com",
+                                "use": "work",
+                                "rank": 1,
+                                "period": {
+                                    "start": "2020-10-29T10:26:15-04:00",
+                                    "end": "2025-10-29T10:26:15-04:00"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "jurisdiction": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+                                "code": "USA",
+                                "display": "United States of America"
+                            }
+                        ]
+                    }
+                ],
+                "immutable": true,
+                "purpose": "Test value set",
+                "copyright": "This is the test collection and copyright protected.",
+                "compose": {
+                    "include": [
+                        {
+                            "system": "https://www.state.gov/pepfar",
+                            "version": "HEAD",
+                            "concept": [
+                                {
+                                    "code": "AGYW_PREV",
+                                    "display": "AGYW_PREV"
+                                },
+                                {
+                                    "code": "CXCA_SCRN",
+                                    "display": "CXCA_SCRN"
+                                },
+                                {
+                                    "code": "CXCA_TX",
+                                    "display": "CXCA_TX"
+                                },
+                                {
+                                    "code": "DIAGNOSED_NAT",
+                                    "display": "DIAGNOSED_NAT"
+                                },
+                                {
+                                    "code": "EMR_SITE",
+                                    "display": "EMR_SITE"
+                                },
+                                {
+                                    "code": "FPINT_SITE",
+                                    "display": "FPINT_SITE"
+                                },
+                                {
+                                    "code": "GEND_GBV",
+                                    "display": "GEND_GBV"
+                                },
+                                {
+                                    "code": "HRH_CURR",
+                                    "display": "HRH_CURR"
+                                },
+                                {
+                                    "code": "HRH_PRE",
+                                    "display": "HRH_PRE"
+                                },
+                                {
+                                    "code": "HRH_STAFF_NAT",
+                                    "display": "HRH_STAFF_NAT"
+                                },
+                                {
+                                    "code": "HTS_INDEX",
+                                    "display": "HTS_INDEX"
+                                },
+                                {
+                                    "code": "HTS_RECENT",
+                                    "display": "HTS_RECENT"
+                                },
+                                {
+                                    "code": "HTS_SELF",
+                                    "display": "HTS_SELF"
+                                },
+                                {
+                                    "code": "HTS_TST",
+                                    "display": "HTS_TST"
+                                },
+                                {
+                                    "code": "KP_MAT",
+                                    "display": "KP_MAT"
+                                },
+                                {
+                                    "code": "KP_MAT_NAT",
+                                    "display": "KP_MAT_NAT"
+                                },
+                                {
+                                    "code": "KP_PREV",
+                                    "display": "KP_PREV"
+                                },
+                                {
+                                    "code": "LAB_PTCQI",
+                                    "display": "LAB_PTCQI"
+                                },
+                                {
+                                    "code": "OVC_HIVSTAT",
+                                    "display": "OVC_HIVSTAT"
+                                },
+                                {
+                                    "code": "OVC_SERV",
+                                    "display": "OVC_SERV"
+                                },
+                                {
+                                    "code": "PMTCT_ART",
+                                    "display": "PMTCT_ART"
+                                },
+                                {
+                                    "code": "PMTCT_ART_NAT",
+                                    "display": "PMTCT_ART_NAT"
+                                },
+                                {
+                                    "code": "PMTCT_EID",
+                                    "display": "PMTCT_EID"
+                                },
+                                {
+                                    "code": "PMTCT_FO",
+                                    "display": "PMTCT_FO"
+                                },
+                                {
+                                    "code": "PMTCT_HEI_POS",
+                                    "display": "PMTCT_HEI_POS"
+                                },
+                                {
+                                    "code": "PMTCT_STAT",
+                                    "display": "PMTCT_STAT"
+                                },
+                                {
+                                    "code": "PMTCT_STAT_NAT",
+                                    "display": "PMTCT_STAT_NAT"
+                                },
+                                {
+                                    "code": "PP_PREV",
+                                    "display": "PP_PREV"
+                                },
+                                {
+                                    "code": "PREP_NEW",
+                                    "display": "PrEP_NEW"
+                                },
+                                {
+                                    "code": "PrEP_CURR",
+                                    "display": "PrEP_CURR"
+                                },
+                                {
+                                    "code": "SC_STOCK",
+                                    "display": "SC_STOCK"
+                                },
+                                {
+                                    "code": "TB_ART",
+                                    "display": "TB_ART"
+                                },
+                                {
+                                    "code": "TB_PREV",
+                                    "display": "TB_PREV"
+                                },
+                                {
+                                    "code": "TB_STAT",
+                                    "display": "TB_STAT"
+                                },
+                                {
+                                    "code": "TX_CURR",
+                                    "display": "TX_CURR"
+                                },
+                                {
+                                    "code": "TX_CURR_NAT",
+                                    "display": "TX_CURR_NAT"
+                                },
+                                {
+                                    "code": "TX_ML",
+                                    "display": "TX_ML"
+                                },
+                                {
+                                    "code": "TX_NEW",
+                                    "display": "TX_NEW"
+                                },
+                                {
+                                    "code": "TX_PVLS",
+                                    "display": "TX_PVLS"
+                                },
+                                {
+                                    "code": "TX_TB",
+                                    "display": "TX_TB"
+                                },
+                                {
+                                    "code": "VL_SUPPRESSION_NAT",
+                                    "display": "VL_SUPPRESSION_NAT"
+                                },
+                                {
+                                    "code": "VMMC_CIRC",
+                                    "display": "VMMC_CIRC"
+                                },
+                                {
+                                    "code": "VMMC_CIRC_NAT",
+                                    "display": "VMMC_CIRC_NAT"
+                                },
+                                {
+                                    "code": "VMMC_TOTALCIRC_NAT",
+                                    "display": "VMMC_TOTALCIRC_NAT"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
+```
+
+
+
+
+
