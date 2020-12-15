@@ -11,14 +11,14 @@ The CodeSystem can be retrieved using two type of identifiers:
 * [[ get list of codesystems | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#get-a-list-of-codesystems ]]
 
 **CodeSystem Operations**
-* [[ $lookup | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#$lookup ]]
-* [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#$validate-code ]]
+* [[ $lookup | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#lookup ]]
+* [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#validate-code ]]
 
 ## Get a single CodeSystem
 The version-less request for the code system returns `most recent released version`. If none of the version is released then empty response will be returned.
 
 #### Request url
-`GET /fhir/CodeSystem/url=:url`
+`GET /fhir/CodeSystem/?url=:url`
 
 `GET /orgs/:org/CodeSystem/:id`
 
@@ -29,7 +29,7 @@ org - The id of OCL organization
 id - The id of OCL Source
 ```
 #### Example Request
-`GET /fhir/CodeSystem/url=https://www.state.gov/pepfar`
+`GET /fhir/CodeSystem/?url=https://www.state.gov/pepfar`
 
 `GET /orgs/PEPFAR/CodeSystem/MER`
 
@@ -187,7 +187,7 @@ By default, first `100` concepts are returned for a code system. If user wants t
 
 ## Get a CodeSystem version
 #### Request url
-`GET /fhir/CodeSystem/url=:url&version=:version`
+`GET /fhir/CodeSystem/?url=:url&version=:version`
 
 `GET /orgs/:org/CodeSystem/:id/version/:version`
 
@@ -199,7 +199,7 @@ id - The id of OCL Source
 version - The version of code system
 ```
 #### Example Request
-`GET /fhir/CodeSystem/url=https://www.state.gov/pepfar&version=v1.0`
+`GET /fhir/CodeSystem/?url=https://www.state.gov/pepfar&version=v1.0`
 
 `GET /orgs/:org/CodeSystem/MER/version/v1.0`
 
@@ -356,7 +356,7 @@ version - The version of code system
 ## Get list of CodeSystem versions
 This request returns all `released` versions for a given code system. Note that this request only returns code system definitions and does not populate concepts.
 #### Request url
-`GET /fhir/CodeSystem/url=:url&version=*`
+`GET /fhir/CodeSystem/?url=:url&version=*`
 
 `GET /orgs/:org/CodeSystem/:id/version`
 
@@ -370,7 +370,7 @@ id - The id of OCL Source
 version - '*' value indicates all versions
 ```
 #### Example Request
-`GET /fhir/CodeSystem/url=https://www.state.gov/pepfar&version=*`
+`GET /fhir/CodeSystem/?url=https://www.state.gov/pepfar&version=*`
 
 `GET /orgs/PEPFAR/CodeSystem/MER/version`
 
