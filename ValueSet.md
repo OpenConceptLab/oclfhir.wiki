@@ -11,7 +11,7 @@ The ValueSet can be retrieved using two type of identifiers:
 * [[ get list of valuesets | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-a-list-of-valuesets ]]
 
 **ValueSet Operations**
-* [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#$validate-code ]]
+* [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#validate-code ]]
 
 ## Get a single ValueSet
 The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
