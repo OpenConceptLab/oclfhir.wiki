@@ -878,6 +878,52 @@ As per mSVCM profile, following FHIR operations are supported for a valueset:
 1. $validate-code
 2. $expand
 
+### validate-code
+
+### Request url
+`GET /fhir/ValueSet/$validate-code/?url=:url&system=:system&code=:code`
+
+`GET /orgs/:org/ValueSet/$validate-code/?url=:url&system=:system&code=:code`
+
+`POST /fhir/ValueSet/$validate-code`
+
+`POST /orgs/:org/ValueSet/$validate-code`
+
+#### Request Parameters (GET)
+```
+url - (M) The canonical url of the valueset
+code - (M) The concept code
+system - (M) The canonical url of the codesystem
+valueSetVersion - (O) The version of the valueset
+systemVersion - (O) The version of the codesystem
+display - (O) The display associated with the code
+displayLanguage - (O) Specifies the language to be used for description when validating the display property
+coding - (O) A coding to validate (Alternate way to provide system, code, systemVersion and display) (only valid in POST request)
+org - The id of OCL organization
+```
+
+#### Request body (POST)
+```
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
