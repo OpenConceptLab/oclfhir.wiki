@@ -880,6 +880,7 @@ code - (M) The concept code
 version - (O) The version of the codesystem
 display - (O) The display associated with the code
 displayLanguage - (O) Specifies the language to be used for description when validating the display property
+coding - (O) A coding to validate (Alternate way to provide url, code, version and display) (only valid in POST request)
 org - The id of OCL organization
 ```
 
@@ -910,6 +911,26 @@ org - The id of OCL organization
         }
     ]
 }
+
+{
+    "resourceType":"Parameters",
+    "parameter": [
+        {
+            "name":"coding",
+            "valueCoding": {
+                "system" : "<system_url>",
+                "code" : "<code>",
+                "version": "<system_version>",
+                "display":"<display>"
+            }
+        },
+        {
+            "name":"displayLanguage",
+            "valueCode":"<display_language>"
+        }
+    ]
+}
+
 ```
 
 #### Example Request
