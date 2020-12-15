@@ -904,6 +904,42 @@ org - The id of OCL organization
 
 #### Request body (POST)
 ```
+{
+    "resourceType":"Parameters",
+    "parameter": [
+        {
+            "name":"url",
+            "valueUri":"<valueset_url>"
+        },
+        {
+            "name":"code",
+            "valueCode":"<code>"
+        },
+        {
+            "name":"system",
+            "valueUri":"<system_url>"
+        },
+        {
+            "name":"valueSetVersion",
+            "valueString":"<valueset_version>"
+        },
+        {
+            "name":"systemVersion",
+            "valueString":"<system_version>"
+        },
+        {
+            "name":"display",
+            "valueString":"<display>"
+        },
+        {
+            "name":"displayLanguage",
+            "valueCode":"<display_language>"
+        }
+    ]
+}
+
+
+
 
 ```
 
