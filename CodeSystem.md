@@ -738,20 +738,200 @@ As per mSVCM profile, following FHIR operations are supported for a code system:
 
 `GET /orgs/:org/CodeSystem/$lookup/?system=:system&code=:code`
 
-#### Request parameters
+`POST /fhir/CodeSystem/$lookup`
+
+`POST /orgs/:org/CodeSystem/$lookup`
+
+#### Request parameters (GET)
 ```
-system - The canonical url of the codesystem
-code - The concept code
+system - (M) The canonical url of the codesystem
+code - (M) The concept code
+version - (O) The version of the codesystem
+displayLanguage - (O) The requested language for display
 org - The id of OCL organization
 ```
 
-#### Example request
+#### Request body (POST)
+```
+{
+    "resourceType":"Parameters",
+    "parameter": [
+        {
+            "name":"system",
+            "valueUri":"<system_url>"
+        },
+        {
+            "name":"code",
+            "valueCode":"<code>"
+        },
+        {
+            "name":"version",
+            "valueString":"<system_version>"
+        },
+        {
+            "name":"displayLanguage",
+            "valueCode":"<display_language>"
+        }
+    ]
+}
+```
 
+#### Example request
+`GET /fhir/CodeSystem/$lookup/?system=https://www.state.gov/pepfar&code=vpvjaSZxlaA`
+
+`GET /orgs/PEPFAR/CodeSystem/$lookup/?system=https://www.state.gov/pepfar&code=vpvjaSZxlaA`
+
+<details>
+<summary><b>Example response</summary>
+
+```json
+{
+    "resourceType": "Parameters",
+    "parameter": [
+        {
+            "name": "name",
+            "valueString": "MER Source"
+        },
+        {
+            "name": "version",
+            "valueString": "v2.0"
+        },
+        {
+            "name": "display",
+            "valueString": "EA_HSS_NATIONAL_SUB_UNIT"
+        },
+        {
+            "name": "designation",
+            "part": [
+                {
+                    "name": "language",
+                    "valueCode": "en"
+                },
+                {
+                    "name": "use",
+                    "valueCoding": {
+                        "display": "Short"
+                    }
+                },
+                {
+                    "name": "value",
+                    "valueString": "EA_HSS_NATIONAL_SUB_UNIT"
+                }
+            ]
+        },
+        {
+            "name": "designation",
+            "part": [
+                {
+                    "name": "language",
+                    "valueCode": "en"
+                },
+                {
+                    "name": "use",
+                    "valueCoding": {
+                        "display": "Code"
+                    }
+                },
+                {
+                    "name": "value",
+                    "valueString": "EA_HSS_NATIONAL_SUB_UNIT"
+                }
+            ]
+        },
+        {
+            "name": "designation",
+            "part": [
+                {
+                    "name": "language",
+                    "valueCode": "en"
+                },
+                {
+                    "name": "use",
+                    "valueCoding": {
+                        "display": "Fully Specified"
+                    }
+                },
+                {
+                    "name": "value",
+                    "valueString": "EA_HSS_NATIONAL_SUB_UNIT"
+                }
+            ]
+        }
+    ]
+}
+```
+</details>
 
 ### validate-code
 
+### Request url
+`GET /fhir/CodeSystem/$validate-code/?url=:url&code=:code`
 
+`GET /orgs/:org/CodeSystem/$validate-code/?url=:url&code=:code`
 
+`POST /fhir/CodeSystem/$validate-code`
+
+`POST /orgs/:org/CodeSystem/$validate-code`
+
+#### Request Parameters (GET)
+```
+url - (M) The canonical url of the codesystem
+code - (M) The concept code
+version - (O) The version of the codesystem
+display - (O) The display associated with the code
+displayLanguage - (O) Specifies the language to be used for description when validating the display property
+org - The id of OCL organization
+```
+
+#### Request body (POST)
+```
+{
+    "resourceType":"Parameters",
+    "parameter": [
+        {
+            "name":"url",
+            "valueUri":"<system_url>"
+        },
+        {
+            "name":"code",
+            "valueCode":"<code>"
+        },
+        {
+            "name":"version",
+            "valueString":"<system_version>"
+        },
+        {
+            "name":"display",
+            "valueString":"<display>"
+        },
+        {
+            "name":"displayLanguage",
+            "valueCode":"<display_language>"
+        }
+    ]
+}
+```
+
+#### Example Request
+`GET /fhir/CodeSystem/$validate-code/?url=https://www.state.gov/pepfar&code=vpvjaSZxlaA`
+
+`GET /orgs/:org/CodeSystem/$validate-code/?url=https://www.state.gov/pepfar&code=vpvjaSZxlaA`
+
+<details>
+<summary><b>Example response</summary>
+
+```json
+{
+    "resourceType": "Parameters",
+    "parameter": [
+        {
+            "name": "result",
+            "valueBoolean": true
+        }
+    ]
+}
+```
+</details>
 
 
 
