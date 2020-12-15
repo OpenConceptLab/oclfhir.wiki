@@ -974,7 +974,27 @@ org - The id of OCL organization
    In this case values of system,code,systemVersion,display provided outside of coding will be ignored.
 
 
+### Example Request
+`GET /fhir/ValueSet/$validate-code/?url=https://www.state.gov/pepfar/mer_reference_indicators_fy19&system=https://www.state.gov/pepfar&code=DIAGNOSED_NAT `
 
+`GET /orgs/:org/ValueSet/$validate-code/?url=https://www.state.gov/pepfar/mer_reference_indicators_fy19&system=https://www.state.gov/pepfar&code=DIAGNOSED_NAT `
+
+
+<details>
+<summary><b>Example response</summary>
+
+```json
+{
+    "resourceType": "Parameters",
+    "parameter": [
+        {
+            "name": "result",
+            "valueBoolean": true
+        }
+    ]
+}
+```
+</details>
 
 
 
