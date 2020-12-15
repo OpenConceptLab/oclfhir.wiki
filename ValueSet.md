@@ -1040,7 +1040,51 @@ org - The id of OCL organization
 
 #### Request body (POST)
 ```
-
+{
+    "resourceType":"Parameters",
+    "parameter": [
+        {
+            "name":"url",
+            "valueUri":"<valueset_url>"
+        },
+        {
+            "name":"valueSetVersion",
+            "valueString":"<valueset_version>"
+        },
+        {
+            "name":"offset",
+            "valueInteger":0
+        },
+        {
+            "name":"count",
+            "valueInteger":100
+        },
+        {
+            "name":"includeDesignations",
+            "valueBoolean": false
+        },
+        {
+            "name":"includeDefinition",
+            "valueBoolean": false
+        },
+        {
+            "name":"activeOnly",
+            "valueBoolean": false
+        },
+        {
+            "name":"displayLanguage",
+            "valueCode":"<display_language>"
+        },
+        {
+            "name":"exclude-system",
+            "valueCanonical":"<system_canonical_url>"
+        },
+        {
+            "name":"system-version",
+            "valueCanonical":"<system_canonical_url>"
+        }
+    ]
+}
 ```
 
 
