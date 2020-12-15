@@ -25,7 +25,9 @@ The version-less request for the valueset returns `most recent released version`
 #### Request Parameters
 ```
 url - The canonical url of the valueset
+
 org - The id of OCL organization
+
 id - The id of OCL Collection
 ```
 #### Example Request
@@ -315,8 +317,11 @@ By default, first `100` concepts are returned for a value set. If user wants to 
 #### Request Parameters
 ```
 url - The canonical url of the valueset
+
 org - The id of OCL organization
+
 id - The id of OCL Collection
+
 version - The version of valueset
 ```
 #### Example Request
@@ -575,8 +580,11 @@ This request returns all `released` versions for a given valueset. Note that thi
 #### Request Parameters
 ```
 url - The canonical url of the valueset
+
 org - The id of OCL organization
+
 id - The id of OCL Collection
+
 version - '*' value indicates all versions
 ```
 #### Example Request
@@ -903,13 +911,21 @@ As per mSVCM profile, following FHIR operations are supported for a valueset:
 #### Request Parameters (GET)
 ```
 url - (M) The canonical url of the valueset
+
 code - (M) The concept code, the code that is to be validated
+
 system - (M) The system canonical url for the code that is to be validated
+
 valueSetVersion - (O) The version of the valueset
+
 systemVersion - (O) The version of the codesystem
+
 display - (O) The display associated with the code
+
 displayLanguage - (O) Specifies the language to be used for description when validating the display property
+
 coding - (O) A coding to validate (Alternate way to provide system, code, systemVersion and display) (only valid in POST request)
+
 org - The id of OCL organization
 ```
 
@@ -1021,21 +1037,32 @@ org - The id of OCL organization
 #### Request Parameters (GET)
 <pre><code>
 url - (M) The canonical url of the valueset
+
 valueSetVersion - (O) The version of the valueset
+
 offset - (O) Starting point if subset is desired (default 0)
+
 count - (O) Desired number of codes to be returned (default 100)
+
 includeDesignations - (O) Controls whether concept designations are to be included or excluded in value set expansions (default true)
+
 includeDefinition - (O) Controls whether the value set definition is included or excluded in value set expansions (default false)
+
 activeOnly - (O) Controls whether inactive(retired) concepts are included or excluded in value set expansions (default true)
+
 displayLanguage - (O) The language to be used for ValueSet.expansion.contains.display
+
 exclude-system - (O) Code system, or a particular version of a code system to be excluded from the value set expansion, example - 
                   http://loinc.org|2.56
+
 system-version - (O) Specifies a version to use for a system, if the value set does not specify which one to use, example - 
                   http://loinc.org|2.56
+
 filter - (O) The <b>case-sensitive</b> code filter to be used to control codes included in valueSet expansion. If multiple filters are needed 
           then each code filter should be separated by double underscore <b>"__"</b>, for example - <b>EMR__HRP__KP</b> (EMR or HRP or KP). If the filter itself 
           includes "_", then the filter should be surrounded in double quotes. For example, if user wants to filter on "HRH_" then the 
           multi filter string should be <b>EMR__"HRH_"__KP</b> (EMR or HRH_ or KP).
+
 org - The id of OCL organization
 </code></pre>
 
