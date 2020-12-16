@@ -32,11 +32,12 @@ The version-less request for the code system returns `most recent released versi
 `GET /orgs/:org/CodeSystem/:id`
 
 #### Request Parameters
-```
-url - The canonical url of the codesystem
-org - The id of OCL organization
-id - The id of OCL Source
-```
+|  Parameter   |            Description     |
+|-----|-------------------------------------|
+| url | The canonical url of the codesystem |
+| org | The id of OCL organization          |
+| id  | The id of OCL Source                |
+
 #### Example Request
 `GET /fhir/CodeSystem/?url=https://www.state.gov/pepfar`
 
@@ -201,12 +202,13 @@ By default, first `100` concepts are returned for a code system. If user wants t
 `GET /orgs/:org/CodeSystem/:id/version/:version`
 
 #### Request Parameters
-```
-url - The canonical url of the codesystem
-org - The id of OCL organization
-id - The id of OCL Source
-version - The version of code system
-```
+|  Parameter   |            Description     |
+|-----|-------------------------------------|
+|url | The canonical url of the codesystem|
+|org | The id of OCL organization|
+|id | The id of OCL Source|
+|version | The version of code system|
+
 #### Example Request
 `GET /fhir/CodeSystem/?url=https://www.state.gov/pepfar&version=v1.0`
 
@@ -372,12 +374,13 @@ This request returns all `released` versions for a given code system. Note that 
 `GET /orgs/:org/CodeSystem/:id/version/*`
 
 #### Request Parameters
-```
-url - The canonical url of the codesystem
-org - The id of OCL organization
-id - The id of OCL Source
-version - '*' value indicates all versions
-```
+|  Parameter   |            Description     |
+|-----|-------------------------------------|
+|url | The canonical url of the codesystem |
+|org | The id of OCL organization |
+|id | The id of OCL Source |
+|version | '*' value indicates all versions |
+
 #### Example Request
 `GET /fhir/CodeSystem/?url=https://www.state.gov/pepfar&version=*`
 
@@ -551,9 +554,10 @@ This request returns most recent released versions of all code systems.
 `GET /orgs/:org/CodeSystem/`
 
 #### Request Parameters
-```
-org - The id of OCL organization
-```
+|  Parameter   |            Description     |
+|-----|-------------------------------------|
+|org | The id of OCL organization |
+
 #### Example Request
 `GET /fhir/CodeSystem/`
 
@@ -763,13 +767,13 @@ As per mSVCM profile, following FHIR operations are supported for a code system:
 `POST /orgs/:org/CodeSystem/$lookup`
 
 #### Request parameters (GET)
-```
-system - (M) The canonical url of the codesystem
-code - (M) The concept code
-version - (O) The version of the codesystem
-displayLanguage - (O) The requested language for display
-org - The id of OCL organization
-```
+|  Parameter   |            Description     |
+|-----|-------------------------------------|
+|system | (M) The canonical url of the codesystem|
+|code | (M) The concept code|
+|version | (O) The version of the codesystem|
+|displayLanguage | (O) The requested language for display|
+|org | The id of OCL organization|
 
 #### Request body (POST)
 ```
@@ -894,15 +898,15 @@ org - The id of OCL organization
 `POST /orgs/:org/CodeSystem/$validate-code`
 
 #### Request Parameters (GET)
-```
-url - (M) The canonical url of the codesystem
-code - (M) The concept code
-version - (O) The version of the codesystem
-display - (O) The display associated with the code
-displayLanguage - (O) Specifies the language to be used for description when validating the display property
-coding - (O) A coding to validate (Alternate way to provide url, code, version and display) (only valid in POST request)
-org - The id of OCL organization
-```
+|  Parameter   |            Description     |
+|-----|-------------------------------------|
+|url | (M) The canonical url of the codesystem|
+|code | (M) The concept code|
+|version | (O) The version of the codesystem|
+|display | (O) The display associated with the code|
+|displayLanguage | (O) Specifies the language to be used for description when validating the display property|
+|coding | (O) A coding to validate (Alternate way to provide url, code, version and display) (only valid in POST request)|
+|org | The id of OCL organization|
 
 #### Request body (POST)
 ```
