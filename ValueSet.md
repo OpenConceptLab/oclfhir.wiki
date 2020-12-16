@@ -18,6 +18,11 @@ The ValueSet can be retrieved using two type of identifiers:
 1. canonical url
 2. Id
 
+Links:
+* [[ FHIR ValueSet spec | https://www.hl7.org/fhir/valueset.html#resource ]]
+* [[ FHIR ValueSet $validate-code spec | https://www.hl7.org/fhir/valueset-operation-validate-code.html ]]
+* [[ FHIR ValueSet $expand spec | https://www.hl7.org/fhir/valueset-operation-expand.html ]]
+
 ## Get a single ValueSet
 The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
 
