@@ -1,9 +1,7 @@
-The OCL FHIR service converts OCL's Collection into FHIR's ValueSet resource and provides ability to interact with OCL resources in FHIR format. 
-The ValueSet can be retrieved using two type of identifiers:
-1. canonical url
-2. Id
-
 ## Table of contents
+**Introduction**
+* [[ Introduction | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#introduction ]]
+
 **Get ValueSet**
 * [[ get a single valueset | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-a-single-valueset ]]
 * [[ get a valueset version | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#get-a-valueset-version ]]
@@ -13,6 +11,12 @@ The ValueSet can be retrieved using two type of identifiers:
 **ValueSet Operations**
 * [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#validate-code ]]
 * [[ $expand | https://github.com/OpenConceptLab/oclfhir/wiki/ValueSet#expand ]]
+
+## Introduction
+The OCL FHIR service converts OCL's Collection into FHIR's ValueSet resource and provides ability to interact with OCL resources in FHIR format. 
+The ValueSet can be retrieved using two type of identifiers:
+1. canonical url
+2. Id
 
 ## Get a single ValueSet
 The version-less request for the valueset returns `most recent released version`. If none of the version is released then empty response will be returned.
