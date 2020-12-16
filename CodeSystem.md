@@ -18,6 +18,11 @@ The CodeSystem can be retrieved using two type of identifiers:
 1. canonical url
 2. Id
 
+Links:
+* [[ FHIR CodeSystem spec | https://www.hl7.org/fhir/codesystem.html#resource ]]
+* [[ FHIR CodeSystem $lookup spec | https://www.hl7.org/fhir/codesystem-operation-lookup.html ]]
+* [[ FHIR CodeSystem $validate-code spec | https://www.hl7.org/fhir/codesystem-operation-validate-code.html ]]
+
 ## Get a single CodeSystem
 The version-less request for the code system returns `most recent released version`. If none of the version is released then empty response will be returned.
 
