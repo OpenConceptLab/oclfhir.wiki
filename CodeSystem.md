@@ -1,9 +1,7 @@
-The OCL FHIR service converts OCL's Source into FHIR's CodeSystem resource and provides ability to interact with OCL resources in FHIR format. 
-The CodeSystem can be retrieved using two type of identifiers:
-1. canonical url
-2. Id
-
 ## Table of contents
+**Introduction**
+* [[ Introduction | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#introduction ]]
+
 **Get CodeSystem**
 * [[ get a single codesystem | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#get-a-single-codesystem ]]
 * [[ get a codesystem version | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#get-a-codesystem-version ]]
@@ -13,6 +11,12 @@ The CodeSystem can be retrieved using two type of identifiers:
 **CodeSystem Operations**
 * [[ $lookup | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#lookup ]]
 * [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#validate-code ]]
+
+## Introduction
+The OCL FHIR service converts OCL's Source into FHIR's CodeSystem resource and provides ability to interact with OCL resources in FHIR format. 
+The CodeSystem can be retrieved using two type of identifiers:
+1. canonical url
+2. Id
 
 ## Get a single CodeSystem
 The version-less request for the code system returns `most recent released version`. If none of the version is released then empty response will be returned.
