@@ -12,6 +12,8 @@
 * [[ get list of codesystem versions | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#get-list-of-codesystem-versions ]]
 * [[ get list of codesystems | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#get-a-list-of-codesystems ]]
 
+**Create CodeSystem**
+
 **CodeSystem Operations**
 * [[ $lookup | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#lookup ]]
 * [[ $validate-code | https://github.com/OpenConceptLab/oclfhir/wiki/CodeSystem#validate-code ]]
